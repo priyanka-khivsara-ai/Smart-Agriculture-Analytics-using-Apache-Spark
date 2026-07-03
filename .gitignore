@@ -1,0 +1,7 @@
+__pycache__/
+*.parquet
+central_agriculture_repository/
+.ipynb_checkpoints
+venv/
+*.log
+.DS_Store

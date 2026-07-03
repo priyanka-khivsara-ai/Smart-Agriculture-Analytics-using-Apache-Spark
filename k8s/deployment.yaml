@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spark-agri-app
+  labels:
+    app: spark-agri
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spark-agri
+  template:
+    metadata:
+      labels:
+        app: spark-agri
+    spec:
+      containers:
+      - name: spark-agri-container
+        image: smart-agriculture-spark:latest
+        imagePullPolicy: Never # Uses local image in Minikube/Docker
+        ports:
+        - containerPort: 4040
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1"
